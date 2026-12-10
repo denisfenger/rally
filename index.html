@@ -256,7 +256,7 @@
               </div>
             </div>
             <div class="mini" id="pMini" aria-label="Games by set"></div>
-            <div class="status" id="pStatus"><span class="dot"></span><span id="pStatusText">Live</span></div>
+            <div class="status" id="pStatus"><span id="pStatusText"></span></div>
             <div class="sharestrip" aria-label="Share strip">
               <span class="ss-lbl">Sharing live</span>
               <span class="ss-code">483 912</span>
@@ -680,9 +680,10 @@
 
     var mp = matchPoint(s);
     var status = !live ? (s.winner === 0 ? 'match won · us' : 'match won · them')
-      : mp !== null ? 'match point' : s.tb ? 'tiebreak' : 'Live';
+      : mp !== null ? 'match point' : s.tb ? 'tiebreak' : '';
+    // Round 33 (item 27): like the app's Board, a running match says
+    // nothing (no Live, no dot); the line keeps its height.
     $('pStatusText').textContent = status;
-    $('pStatus').classList.toggle('off', !live);
 
     var ov = $('wOverlay');
     ov.hidden = live;

@@ -97,6 +97,7 @@ Later content pushes work with the headless git recipe.
   as two LINKS (the landing's badge and the board's "Scored with Rally";
   a link loads nothing until it is followed) and the SVG namespace in
   `icon.svg` and `app-store-badge.svg`.
+- ONE REDIRECT PAGE, `pro/` (2026-12-04): the Instagram "Comment PRO" free month. It forwards to Apple's redemption page for the offer code RALLYPRO (one month free on the yearly plan, new subscribers only; offer 23ebd378, custom code 685604, made with tools/asc-offer-code.mjs) and loads nothing itself. It carries noindex on purpose (a redirect is not a page to find), sits outside verify-site's PAGES, and its apps.apple.com/redeem URL is the one allowed hit beyond the list above. Switching the offer = changing this one file; the automated Instagram message keeps rally.softailed.com/pro.
 - NO pricing on the landing (the store is the source of truth).
 - CONTENT CURRENCY: the landing describes features, so any round that
   adds or removes a feature updates `index.html` in the same round.

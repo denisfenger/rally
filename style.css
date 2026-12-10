@@ -843,10 +843,10 @@ a.pill:active { transform: translateY(0) scale(0.98); box-shadow: none; }
   gap: calc(7 * var(--u));
   font-size: calc(13 * var(--u));
   line-height: 1.6;
+  /* Round 33 (item 27): empty while the match runs, so it keeps its height. */
+  min-height: calc(21 * var(--u));
   color: var(--d-ink-faint);
 }
-.phone .status .dot { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--d-fresh); }
-.phone .status.off .dot { background: var(--d-ink-faint); }
 .phone .sharestrip {
   margin-top: auto;
   display: flex;
@@ -1076,13 +1076,6 @@ footer .fine.credit { margin-top: 1rem; max-width: 56em; }
   @keyframes pop {
     0% { transform: scale(1.14); }
     100% { transform: scale(1); }
-  }
-
-  /* The live dot breathes while updates flow. */
-  .phone .status:not(.off) .dot { animation: breathe 2s ease-in-out infinite; }
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(0.7); opacity: 0.55; }
   }
 
   /* Sections rise in as they scroll into view (scroll-driven, no JS). */
