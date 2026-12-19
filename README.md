@@ -161,7 +161,9 @@ requirements) and the slides' notes on the device images
   `ui.contentOffset` (it fills Apple's display rectangle exactly), and the
   image passes the pointer through (`pointer-events: none`), so the
   demo's tiles take the taps. The watch's score page is laid out at the
-  46 mm display's own 208 x 248 pt, as the slides lay it out; the iPhone
+  46 mm display's own 208 x 248 pt, every part where the real app has it
+  (round 33, item 43: measured on photographs of the app in Apple's watch
+  simulator; verify-site holds the places, WATCH_PLACES); the iPhone
   draws no island of its own (the image has the real one) and centres
   its status bar on it with full signal, Wi-Fi and battery (Apple's
   status bar rule). Every length on a device's screen is a multiple of

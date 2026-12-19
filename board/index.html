@@ -327,11 +327,13 @@
 
   /* The sets: the stacked mini-table, always below the tiles. It
      scrolls sideways inside its own box when it outgrows the width. */
+  /* Its height is two lines and the gap between them whether a set is
+     finished or not: no tile moves with the first one (round 33, item 45). */
   /* Auto margins center the row while it fits and let it scroll from
      its first set when it does not (justify-content: center would clip
      the start of an overflowing row out of reach). */
   #sets { display: flex; overflow-x: auto;
-    scrollbar-width: none; min-height: 56px; }
+    scrollbar-width: none; min-height: 58px; }
   #sets::-webkit-scrollbar { display: none; }
   #setRow { display: flex; gap: 22px; margin: 0 auto; padding: 0 4px; }
   #setRow.dense { gap: 14px; }
@@ -388,7 +390,7 @@
     .ball { width: clamp(28px, 1.8vw + 10px, 56px); height: clamp(28px, 1.8vw + 10px, 56px);
       line-height: clamp(28px, 1.8vw + 10px, 56px); font-size: clamp(14px, 0.8vw + 5px, 26px); }
     .serve-name { font-size: clamp(16px, 0.9vw + 7px, 30px); line-height: 1.25; }
-    #sets { min-height: clamp(56px, 4.5vw, 110px); }
+    #sets { min-height: calc(2.3 * clamp(28px, 2vw + 8px, 60px) + 2px); }
     #setRow { gap: clamp(22px, 1.8vw, 40px); }
     #setRow.dense { gap: clamp(14px, 1.2vw, 28px); }
     #setRow.denser { gap: clamp(10px, 0.9vw, 22px); }
@@ -418,7 +420,7 @@
     .tile.b .lane { top: 8px; }
     .lane { left: 12px; right: 12px; }
     .points { font-size: clamp(44px, min(13vw, 19vh), 120px); }
-    #sets { min-height: 44px; }
+    #sets { min-height: 48px; }
     .set b { font-size: 20px; line-height: 23px; }
     #swap { min-height: 40px; }
     #joinForm .brandrow { --m: 22px; margin-bottom: 0; }
@@ -1037,13 +1039,19 @@
     var tbs = snap.tiebreaksBySet || [];
     var row = el("setRow");
     row.textContent = "";
-    row.classList.toggle("dense", pairs.length > 5);
-    row.classList.toggle("denser", pairs.length > 7);
     var decided = snap.winner === "A" || snap.winner === "B";
     var current = typeof snap.currentSetIndex === "number"
       ? Math.min(Math.max(0, snap.currentSetIndex), Math.max(0, pairs.length - 1))
       : pairs.length - 1;
+    // Round 33, item 45 (src/scoreView.ts shownSetIndexes): where points
+    // count straight into the set, the set in play reads what the tiles
+    // say, so it joins the row once it is won. Over, every set shows.
+    var repeats = snap.levels === 2 && !decided && !matchOver && snap.ended !== true;
+    var shown = pairs.length - (repeats && pairs.length > 0 ? 1 : 0);
+    row.classList.toggle("dense", shown > 5);
+    row.classList.toggle("denser", shown > 7);
     for (var i = 0; i < pairs.length; i++) {
+      if (repeats && i === current) continue;
       var a = Number(pairs[i] && pairs[i][0]) || 0;
       var b = Number(pairs[i] && pairs[i][1]) || 0;
       var tb = Array.isArray(tbs[i]) && tbs[i].length === 2 ? tbs[i] : null;
