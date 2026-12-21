@@ -134,6 +134,10 @@
     -webkit-font-smoothing: antialiased;
   }
   button { font: inherit; }
+  /* Round 33 (item 51): Korean wraps between words, as the app does. */
+  :lang(ko) { word-break: keep-all; }
+  /* Round 33 (item 51): the lockup reads mark, then word, in Arabic too. */
+  #brand { direction: ltr; }
 
   /* ── The lockup (Denis, 2026-10-14: one lockup wherever the mark and the
      word stand together, at the homepage's proportions, in the brand font) ──
@@ -440,7 +444,7 @@
     <a class="brandrow" id="brand" href="../"><svg class="mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="m-us" x="16" y="14" width="30" height="68" rx="12"/><rect class="m-them" x="50" y="14" width="30" height="68" rx="12"/></svg><span class="n">Rally</span></a>
     <h1 id="joinTitle">Follow a live match</h1>
     <p id="joinHint">Enter the 6-digit code from the host.</p>
-    <input id="codeInput" inputmode="numeric" autocomplete="one-time-code"
+    <input id="codeInput" dir="ltr" inputmode="numeric" autocomplete="one-time-code"
       maxlength="6" placeholder="000000" aria-label="Code">
     <button type="submit" id="joinButton">Follow</button>
     <p id="joinError" role="alert"></p>
@@ -693,19 +697,164 @@
         tabletennis: "Настольный теннис", badminton: "Бадминтон", squash: "Сквош",
         volleyball: "Волейбол", beachvolleyball: "Пляжный волейбол",
         racquetball: "Ракетбол", custom: "Свои правила" }
+    },
+    pl: {
+      live: "Na żywo", reconnecting: "Ponowne łączenie", final: "Wynik końcowy", ended: "Zakończono",
+      teamA: "Drużyna\u00A0A", teamB: "Drużyna\u00A0B",
+      won: "Wygrana: {name}", matchEnded: "Mecz zakończony",
+      sharingEnded: "Udostępnianie zakończone",
+      sharingEndedHint: "Udostępnianie zostało zakończone. To ostatni otrzymany wynik.",
+      discardedHint: "Mecz zakończono bez zapisywania.",
+      serves: "{name} serwuje", pair: "{a} & {b}",
+      swap: "Zamień strony", leave: "Wyjdź z\u00A0meczu", code: "Kod {code}",
+      joinTitle: "Śledź mecz na żywo", joinHint: "Wpisz 6\u2011cyfrowy kod od osoby, która liczy punkty.",
+      joinButton: "Śledź", codeLabel: "Kod",
+      errDigits: "Kod ma 6\u00A0cyfr.",
+      errNotFound: "Nie ma meczu na żywo z\u00A0tym kodem.",
+      errTooMany: "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
+      errNetwork: "Nie udało się połączyć z\u00A0serwerem. Spróbuj ponownie.",
+      title: "Rally: wynik na żywo", sets: "Sety",
+      advantage: "Przewaga", secondDeuce: "Druga równowaga", decidingPoint: "Decydujący punkt",
+      sports: { padel: "Padel", tennis: "Tenis", pickleball: "Pickleball",
+        tabletennis: "Tenis stołowy", badminton: "Badminton", squash: "Squash",
+        volleyball: "Siatkówka", beachvolleyball: "Siatkówka plażowa",
+        racquetball: "Racquetball", custom: "Własny sport" }
+    },
+    ja: {
+      live: "ライブ", reconnecting: "再接続中", final: "最終スコア", ended: "終了",
+      teamA: "チームA", teamB: "チームB",
+      won: "{name}の勝ち", matchEnded: "試合終了",
+      sharingEnded: "共有終了",
+      sharingEndedHint: "ホストが共有を停止しました。これが最後に受信したスコアです。",
+      discardedHint: "ホストがこの試合を破棄しました。",
+      serves: "{name}のサーブ", pair: "{a} & {b}",
+      swap: "左右を入れ替え", leave: "観戦をやめる", code: "コード: {code}",
+      joinTitle: "ライブ試合を観戦", joinHint: "ホストの6桁のコードを入力してください。",
+      joinButton: "観戦する", codeLabel: "コード",
+      errDigits: "コードは6桁です。",
+      errNotFound: "このコードのライブ試合はありません。",
+      errTooMany: "試行回数が多すぎます。数分後にもう一度お試しください。",
+      errNetwork: "サーバーに接続できませんでした。もう一度お試しください。",
+      title: "Rallyのライブスコア", sets: "セット",
+      advantage: "アドバンテージ", secondDeuce: "2回目のデュース", decidingPoint: "勝負の1ポイント",
+      sports: { padel: "パデル", tennis: "テニス", pickleball: "ピックルボール",
+        tabletennis: "卓球", badminton: "バドミントン", squash: "スカッシュ",
+        volleyball: "バレーボール", beachvolleyball: "ビーチバレー",
+        racquetball: "ラケットボール", custom: "カスタム" }
+    },
+    ko: {
+      live: "실시간", reconnecting: "다시 연결 중", final: "최종 점수", ended: "종료됨",
+      teamA: "A팀", teamB: "B팀",
+      won: "{name} 승리", matchEnded: "경기 종료됨",
+      sharingEnded: "공유 종료",
+      sharingEndedHint: "호스트가 공유를 중지했어요. 마지막으로 받은 점수예요.",
+      discardedHint: "호스트가 이 경기를 삭제했어요.",
+      serves: "{name} 서브", pair: "{a} & {b}",
+      swap: "좌우 바꾸기", leave: "경기에서 나가기", code: "코드 {code}",
+      joinTitle: "실시간 경기 관전하기", joinHint: "호스트에게 받은 6자리 코드를 입력하세요.",
+      joinButton: "관전", codeLabel: "코드",
+      errDigits: "코드는 6자리예요.",
+      errNotFound: "이 코드의 실시간 경기가 없어요.",
+      errTooMany: "시도 횟수가 너무 많아요. 몇 분 후에 다시 시도하세요.",
+      errNetwork: "점수 서버에 연결하지 못했어요. 다시 시도하세요.",
+      title: "Rally 실시간 점수", sets: "세트",
+      advantage: "어드밴티지", secondDeuce: "두 번째 듀스", decidingPoint: "디사이딩 포인트",
+      sports: { padel: "파델", tennis: "테니스", pickleball: "피클볼",
+        tabletennis: "탁구", badminton: "배드민턴", squash: "스쿼시",
+        volleyball: "배구", beachvolleyball: "비치발리볼",
+        racquetball: "라켓볼", custom: "사용자 설정" }
+    },
+    ar: {
+      live: "مباشر", reconnecting: "جارٍ إعادة الاتصال", final: "النتيجة النهائية", ended: "انتهت",
+      teamA: "الفريق أ", teamB: "الفريق ب",
+      won: "فوز {name}", matchEnded: "انتهت المباراة",
+      sharingEnded: "انتهت المشاركة",
+      sharingEndedHint: "توقفت المشاركة. هذه آخر نتيجة وصلت.",
+      discardedHint: "حُذفت هذه المباراة دون حفظ.",
+      serves: "الإرسال: {name}", pair: "{a} & {b}",
+      swap: "قلب الجهتين", leave: "مغادرة المباراة", code: "الرمز {code}",
+      joinTitle: "متابعة مباراة مباشرة", joinHint: "أدخل رمز المباراة المكوّن من 6\u00A0أرقام.",
+      joinButton: "متابعة", codeLabel: "الرمز",
+      errDigits: "يتكون الرمز من 6\u00A0أرقام.",
+      errNotFound: "لا توجد مباراة مباشرة بهذا الرمز.",
+      errTooMany: "محاولات كثيرة جدًا، أعد المحاولة بعد بضع دقائق.",
+      errNetwork: "تعذّر الوصول إلى خدمة النتائج. أعد المحاولة.",
+      title: "النتيجة المباشرة في Rally", sets: "المجموعات",
+      advantage: "أفضلية", secondDeuce: "التعادل الثاني", decidingPoint: "النقطة الحاسمة",
+      sports: { padel: "البادل", tennis: "التنس", pickleball: "البيكلبول",
+        tabletennis: "تنس الطاولة", badminton: "الريشة الطائرة", squash: "الإسكواش",
+        volleyball: "الكرة الطائرة", beachvolleyball: "الكرة الطائرة الشاطئية",
+        racquetball: "كرة الراكيت", custom: "رياضة مخصصة" }
+    },
+    "zh-Hans": {
+      live: "直播", reconnecting: "正在重新连接", final: "最终比分", ended: "已结束",
+      teamA: "A队", teamB: "B队",
+      won: "{name}获胜", matchEnded: "比赛已结束",
+      sharingEnded: "直播已结束",
+      sharingEndedHint: "记分人已停止直播。这是最后收到的比分。",
+      discardedHint: "记分人选择不保存这场比赛。",
+      serves: "{name}发球", pair: "{a} & {b}",
+      swap: "左右对调", leave: "离开比赛", code: "观赛码：{code}",
+      joinTitle: "观看实时比分", joinHint: "输入记分人提供的6位观赛码。",
+      joinButton: "观赛", codeLabel: "观赛码",
+      errDigits: "观赛码为6位数字。",
+      errNotFound: "找不到使用此观赛码的直播比赛。",
+      errTooMany: "尝试次数过多，请几分钟后重试。",
+      errNetwork: "无法连接比分服务，请重试。",
+      title: "Rally实时比分", sets: "盘数",
+      advantage: "占先", secondDeuce: "第二次平分", decidingPoint: "决胜分",
+      sports: { padel: "板式网球", tennis: "网球", pickleball: "匹克球",
+        tabletennis: "乒乓球", badminton: "羽毛球", squash: "壁球",
+        volleyball: "排球", beachvolleyball: "沙滩排球",
+        racquetball: "短柄墙球", custom: "自定义" }
+    },
+    "zh-Hant": {
+      live: "直播", reconnecting: "正在重新連線", final: "終場", ended: "已結束",
+      teamA: "A隊", teamB: "B隊",
+      won: "{name}獲勝", matchEnded: "比賽已結束",
+      sharingEnded: "直播已結束",
+      sharingEndedHint: "計分人已停止直播。這是最後收到的比分。",
+      discardedHint: "計分人選擇不儲存這場比賽。",
+      serves: "{name}發球", pair: "{a} & {b}",
+      swap: "左右對調", leave: "離開比賽", code: "觀賽碼：{code}",
+      joinTitle: "觀看即時比分", joinHint: "輸入計分人提供的6位數觀賽碼。",
+      joinButton: "觀賽", codeLabel: "觀賽碼",
+      errDigits: "觀賽碼為6位數。",
+      errNotFound: "找不到使用此觀賽碼的直播比賽。",
+      errTooMany: "嘗試次數過多，請幾分鐘後再試一次。",
+      errNetwork: "無法連線到比分服務，請再試一次。",
+      title: "Rally即時比分", sets: "盤數",
+      advantage: "佔先", secondDeuce: "第二次平分", decidingPoint: "決勝分",
+      sports: { padel: "板式網球", tennis: "網球", pickleball: "匹克球",
+        tabletennis: "乒乓球", badminton: "羽球", squash: "壁球",
+        volleyball: "排球", beachvolleyball: "沙灘排球",
+        racquetball: "美式壁球", custom: "自訂" }
     }
   };
   var params = new URLSearchParams(location.search);
   // ?lang= first, then the browser's languages in order (the primary
   // subtag: pt-BR reads the one Portuguese table, es-MX the Spanish one),
   // else English. Round 31 verify: all six launch languages; Swedish and
-  // Dutch since round 33 (item 11), Russian since item 24.
+  // Dutch since round 33 (item 11), Russian since item 24; Japanese,
+  // Chinese, Korean, Polish and Arabic since item 51. Chinese goes by its
+  // script, else by its region (Taiwan, Hong Kong and Macau read
+  // Traditional), as the app picks its catalog (src/localeCode.ts).
+  function boardLanguage(tag) {
+    var parts = String(tag || "").toLowerCase().split(/[-_]/);
+    if (parts[0] !== "zh") return parts[0];
+    if (parts.indexOf("hant") > 0) return "zh-Hant";
+    if (parts.indexOf("hans") > 0) return "zh-Hans";
+    for (var p = 1; p < parts.length; p++) {
+      if (parts[p] === "tw" || parts[p] === "hk" || parts[p] === "mo") return "zh-Hant";
+    }
+    return "zh-Hans";
+  }
   var lang = (function () {
-    var forced = String(params.get("lang") || "").toLowerCase();
+    var forced = boardLanguage(params.get("lang"));
     if (Object.prototype.hasOwnProperty.call(TEXT, forced)) return forced;
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     for (var i = 0; i < list.length; i++) {
-      var primary = String(list[i] || "").toLowerCase().split(/[-_]/)[0];
+      var primary = boardLanguage(list[i]);
       if (Object.prototype.hasOwnProperty.call(TEXT, primary)) return primary;
     }
     return "en";
@@ -748,6 +897,16 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
+    // Arabic reads the code entry right to left; the board keeps our side
+    // on the left in every language (the app's score surfaces do too), and
+    // the code and the lockup stay left to right (their own dir).
+    el("joinForm").dir = lang === "ar" ? "rtl" : "ltr";
+    // The lines that stand alone read right to left too (the status, the
+    // sport, the banner, the serving name, the controls); the tiles and the
+    // sets keep their places.
+    ["statusText", "sport", "bannerTitle", "bannerHint", "serveA", "serveB", "swapLabel", "codeLabel"].forEach(function (id) {
+      if (lang === "ar") el(id).setAttribute("dir", "rtl"); else el(id).removeAttribute("dir");
+    });
     document.title = T.title;
     el("joinTitle").textContent = T.joinTitle;
     el("joinHint").textContent = T.joinHint;
@@ -1430,7 +1589,11 @@
       document.body.classList.add("following");
       el("joinForm").classList.remove("show");
       el("board").classList.add("show");
-      el("codeLabel").textContent = fill(T.code, { code: code.slice(0, 3) + " " + code.slice(3) });
+      // Round 33 (item 51): in a right-to-left line a space between two
+      // numbers takes the line's direction and the halves would swap, so
+      // the code stands in a left-to-right isolate there.
+      var grouped = code.slice(0, 3) + " " + code.slice(3);
+      el("codeLabel").textContent = fill(T.code, { code: lang === "ar" ? "\u2066" + grouped + "\u2069" : grouped });
       applyShare(res.data);
       setInterval(setStatus, 1000);
       if (matchOver) {
